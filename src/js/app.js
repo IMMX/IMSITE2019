@@ -20,6 +20,17 @@ const swiperV = new Swiper('.mySwiperV', {
     hashNavigation: {
         watchState: true,
     },
+    on: {
+        slideChangeTransitionStart: function () {
+            // Remove 'active' class manually if needed for specialized css triggers
+            // But Swiper handles .swiper-slide-active.
+            // We can add custom logic here if we need to reset internal elements
+            const activeSlide = this.slides[this.activeIndex];
+            const prevSlide = this.slides[this.previousIndex];
+
+            // Example: trigger a 'leave' animation manually if CSS isn't enough
+        }
+    }
 });
 
 // Initialize Horizontal Swipers (Nested Slides)

@@ -13,13 +13,15 @@
   padding: 0;
 }
 
-body, html {
+body,
+html {
   height: 100%;
   width: 100%;
   font-family: "InsightRegular", "Helvetica Neue", Helvetica, Arial, sans-serif;
   background-color: var(--primary-color);
   color: #fff;
-  overflow: hidden; /* Managed by Swiper */
+  overflow: hidden;
+  /* Managed by Swiper */
 }
 
 /* Swiper Configuration */
@@ -52,10 +54,11 @@ body, html {
   left: 0;
   width: 100%;
   z-index: 100;
-  pointer-events: none; /* Allow clicking through to swiper */
+  pointer-events: none;
+  /* Allow clicking through to swiper */
 }
 
-#header > * {
+#header>* {
   pointer-events: auto;
 }
 
@@ -64,7 +67,8 @@ body, html {
   top: 0;
   left: 50%;
   transform: translateX(-50%);
-  width: 100px; /* Adjusted size */
+  width: 100px;
+  /* Adjusted size */
   height: 85px;
   background: black url('/images/logo-white.png') center center no-repeat;
   background-size: contain;
@@ -82,7 +86,7 @@ body, html {
   opacity: 0;
   transition: opacity 0.3s;
   z-index: 100;
-  background: rgba(0,0,0,0.8);
+  background: rgba(0, 0, 0, 0.8);
   width: 100%;
   max-width: 400px;
   height: 60px;
@@ -90,7 +94,8 @@ body, html {
   border-bottom-right-radius: 10px;
 }
 
-#header:hover #menu, #menu:hover {
+#header:hover #menu,
+#menu:hover {
   opacity: 1;
 }
 
@@ -121,50 +126,104 @@ body, html {
   top: 0;
   left: 0;
   width: 100%;
-  height: 60%; /* Approximate */
+  height: 100%;
+  /* Cover full block */
   background-size: cover;
-  background-position: center;
+  background-position: center top;
   z-index: 1;
+  transition: opacity 0.8s ease-in-out;
 }
 
 .bollonzo {
   position: absolute;
-  bottom: 10%;
-  right: 10%;
-  z-index: 2;
-  transition: transform 1s ease-out;
+  bottom: 100px;
+  /* Legacy approximate positioning */
+  right: 150px;
+  z-index: 10;
+  width: auto;
+  opacity: 0;
+  transform: translateX(100px);
+  transition: all 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+  /* Expo.easeOut approx */
+  transition-delay: 0.3s;
 }
 
-.loading .bollonzo {
-    transform: translateY(100px);
-    opacity: 0;
-}
-
+/* Animation States handled by Swiper classes */
+.swiper-slide-active .highlight .bollonzo,
 .swiper-slide-active .bollonzo {
-    transform: translateY(0);
-    opacity: 1;
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.bollonzo img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.title-dx {
+  text-align: right;
+}
+
+.title-sx {
+  text-align: left;
+}
+
+.title-sx,
+.title-dx {
+  color: #fff;
+  margin-bottom: 20px;
+  font-size: 30px;
+  line-height: 1.2;
+  text-shadow: 1px 1px 10px rgba(0, 0, 0, 0.5);
+}
+
+.project-name.first {
+  font-weight: 300;
+  font-size: 40px;
+}
+
+.project-name.second {
+  font-weight: 700;
+  font-size: 50px;
+  display: block;
+}
+
+.description {
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* When leaving slide, hide quickly */
+.swiper-slide:not(.swiper-slide-active) .bollonzo {
+  transition-duration: 0.3s;
+  transition-delay: 0s;
+  opacity: 0;
 }
 
 
 /* Footer Project Styles */
 #footer-container {
-    background: #151515;
-    color: #383838;
-}
-.footer-content {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    height: 100%;
-}
-#mailbutton h4 {
-    font-size: 80px;
-    letter-spacing: -4px;
-    color: #383838;
-}
-#mailbutton p {
-    font-size: 40px;
-    color: #383838;
+  background: #151515;
+  color: #383838;
 }
 
+.footer-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+#mailbutton h4 {
+  font-size: 80px;
+  letter-spacing: -4px;
+  color: #383838;
+}
+
+#mailbutton p {
+  font-size: 40px;
+  color: #383838;
+}
